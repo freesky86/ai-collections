@@ -1,9 +1,5 @@
-if __package__:
-    from .agent_loop import run_agent_loop
-    from .ai_client import create_ai_client
-else:
-    from agent_loop import run_agent_loop
-    from ai_client import create_ai_client
+from src.agent_loop import run_agent_loop
+from src.ai_client import create_ai_client
 
 
 def main() -> None:
