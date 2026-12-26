@@ -7,7 +7,7 @@
 | 项目 | 说明 | 状态 |
 | --- | --- | --- |
 | [agent-loop](./agent-loop/) | 基于工具调用的 Agent Loop 示例，演示模型决策、工具执行和观察反馈 | 可运行 |
-| [cordis-app](./cordis-app/) | 基于 Cordis 思想的应用探索与资料整理 | 资料整理中 |
+| [cordis-app](./cordis-app/) | 基于 Cordis "一切皆插件"思想的可运行 Agent Loop 示例，支持插件、工具和事件钩子 | 可运行 |
 
 ## 环境准备
 
@@ -25,4 +25,4 @@ uv venv myvenv
 4. 解释器类型选择 **Python**。
 5. Python 路径选择 `myvenv/Scripts/python.exe`。
 
-各子项目的依赖和运行方式请查看对应目录的 README。
+各子项目的依赖、环境变量和运行方式请查看对应目录的 README。

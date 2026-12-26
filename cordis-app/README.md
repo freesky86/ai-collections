@@ -1,21 +1,94 @@
-# Cordis 应用探索
+# Cordis 应用示例
 
-基于 Cordis 的时空可组合性思想，探索面向应用开发的编程范式。
+一个基于 Cordis 时空可组合性思想实现的可运行 Agent Loop 示例。应用使用插件注册工具和事件钩子，通过异步流式接口调用模型，并把工具调用与结果保留在消息历史中。
 
-> 当前目录主要用于资料整理与概念探索，尚未包含可运行的应用代码。
+## 功能
 
-## 项目目标
+- 使用 `AgentContext` 集中管理模型客户端、工具、事件钩子和清理动作。
+- 支持插件式注册工具，以及同步、异步工具函数。
+- 使用 `run_agent_stream` 输出结构化流式事件。
+- 通过 `tool_start` 和 `tool_end` 钩子无侵入地接入日志。
+- 支持外部维护多轮消息历史。
+- 退出时自动注销工具、移除监听器并清理注册的副作用。
 
-- 理解 Cordis 的编程范式与核心概念。
-- 研究时空可组合性在应用开发中的表达方式。
-- 将论文中的设计思想转化为后续可验证的示例。
+## 目录结构
+
+```text
+cordis-app/
+├── main.py             # 程序入口
+├── core/
+│   ├── context.py      # 上下文、插件、工具与钩子管理
+│   └── loop.py         # 异步 Agent Loop 和流式事件
+├── plugins/
+│   ├── weather.py      # 天气工具插件
+│   └── logger.py       # 日志钩子插件
+├── .env_template       # 环境变量模板
+├── requirements.txt    # Python 依赖
+└── README.md
+```
+
+## 安装依赖
+
+从仓库根目录进入项目并激活共享虚拟环境：
+
+```powershell
+cd cordis-app
+..\myvenv\Scripts\Activate.ps1
+```
+
+然后安装依赖：
+
+```powershell
+uv pip install -r requirements.txt
+```
+
+## 配置
+
+复制环境变量模板：
+
+```powershell
+Copy-Item .env_template .env
+```
+
+编辑 `.env`：
+
+```dotenv
+DEEPSEEK_API_KEY=sk-xxxxxxxxxxxxxxxx
+```
+
+`DEEPSEEK_API_KEY` 是调用 DeepSeek API 所需的 Key。当前应用固定使用 `deepseek-chat` 模型。
+
+`.env` 已被忽略，不应提交到 Git。
+
+## 运行
+
+从 `cordis-app` 目录执行：
+
+```powershell
+python main.py
+```
+
+示例问题会查询纽约当天的天气并给出穿衣建议。运行时会流式输出模型回答，并在工具调用前后打印日志。
+
+## 工作流程
+
+```text
+用户消息
+   |
+   v
+模型流式响应 --> 无工具调用 --> 输出最终答案
+   |
+   v
+工具调用 --> tool_start 钩子 --> 执行工具 --> tool_end 钩子
+   |
+   v
+工具结果加入消息历史 --> 下一轮模型决策
+```
+
+若达到 `max_steps`，程序会输出任务未能在最大步数内完成的提示并结束。
 
 ## 参考资料
 
 - [Cordis 论文：A Programming Paradigm for Spatiotemporal Composability](https://arxiv.org/abs/2608.25512)
 - [论文仓库](https://github.com/cordiverse/paper)
 - [Cordis 源码](https://github.com/cordiverse/cordis)
-
-## 当前状态
-
-当前仅包含本 README。后续实现应先明确应用场景、运行环境和核心抽象，再补充代码、依赖和使用说明。

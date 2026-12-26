@@ -14,8 +14,8 @@
 
 ```text
 agent-loop/
+├── main.py          # 程序入口
 ├── src/
-│   ├── main.py          # 程序入口
 │   ├── ai_client.py     # .env 配置与 OpenAI 客户端
 │   └── agent_loop.py    # Agent Loop 和工具定义
 ├── .env_template        # 环境变量模板
@@ -63,7 +63,7 @@ DEEPSEEK_MODEL=deepseek-chat
 从 `agent-loop` 目录执行：
 
 ```powershell
-python src/main.py
+python main.py
 ```
 
 示例问题会查询纽约当前天气。运行成功后，终端会打印模型的最终答案。
