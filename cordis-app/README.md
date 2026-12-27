@@ -7,6 +7,7 @@
 - 使用 `AgentContext` 集中管理模型客户端、工具、事件钩子和清理动作。
 - 支持插件式注册工具，以及同步、异步工具函数。
 - 使用 `run_agent_stream` 输出结构化流式事件。
+- 提供 FastAPI REST API，支持普通 JSON 响应和 Server-Sent Events（SSE）流式响应。
 - 通过 `tool_start` 和 `tool_end` 钩子无侵入地接入日志。
 - 支持外部维护多轮消息历史。
 - 退出时自动注销工具、移除监听器并清理注册的副作用。
@@ -16,6 +17,7 @@
 ```text
 cordis-app/
 ├── main.py             # 程序入口
+├── server.py           # FastAPI REST API 入口
 ├── core/
 │   ├── context.py      # 上下文、插件、工具与钩子管理
 │   └── loop.py         # 异步 Agent Loop 和流式事件
@@ -69,6 +71,41 @@ python main.py
 ```
 
 示例问题会查询纽约当天的天气并给出穿衣建议。运行时会流式输出模型回答，并在工具调用前后打印日志。
+
+## REST API
+
+确保已完成上面的 `.env` 配置，然后从 `cordis-app` 目录启动 API 服务：
+
+```powershell
+uvicorn server:app --reload
+```
+
+也可以使用 FastAPI CLI 启动开发服务器：
+
+```powershell
+fastapi dev server.py
+```
+
+服务默认运行在 `http://127.0.0.1:8000`，也可以访问 `http://127.0.0.1:8000/docs` 查看交互式 API 文档。两个接口都通过 `prompt` 查询参数接收用户输入：
+
+| 方法 | 路径 | 响应 |
+| --- | --- | --- |
+| `POST` | `/chat?prompt=...` | JSON，包含 `answer`、`tool_calls` 和 `tool_results` |
+| `POST` | `/chat/stream?prompt=...` | SSE 流，逐条发送 Agent 事件 |
+
+普通响应示例：
+
+```powershell
+curl.exe -X POST --get --data-urlencode "prompt=帮我查一下纽约今天的天气" http://127.0.0.1:8000/chat
+```
+
+流式响应示例：
+
+```powershell
+curl.exe -N -X POST --get --data-urlencode "prompt=帮我查一下纽约今天的天气" http://127.0.0.1:8000/chat/stream
+```
+
+流式接口以 `text/event-stream` 返回数据，每条事件的 JSON 内容位于 SSE 的 `data` 字段中。当前 API 每次请求处理一个 prompt，不会在请求之间保存对话历史。
 
 ## 工作流程
 
