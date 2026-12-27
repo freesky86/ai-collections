@@ -1,4 +1,4 @@
 openai>=3.76.1
 dotenv>=0.9.9
-fastapi>=0.168.5
+fastapi[standard]>=0.168.5
 uvicorn>=0.58.0
