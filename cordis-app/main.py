@@ -6,7 +6,9 @@ from plugins.logger import logger_plugin
 from openai import AsyncOpenAI
 import os
 import asyncio
+import logging
 
+logging.basicConfig(level=logging.INFO)
 load_dotenv()
 
 
