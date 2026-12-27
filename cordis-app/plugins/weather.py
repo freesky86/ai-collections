@@ -1,7 +1,9 @@
 import asyncio
 from core.context import AgentContext
 
-
+# ==========================================
+# 2. 示例插件：天气查询
+# ==========================================
 def weather_plugin(ctx: AgentContext):
     async def get_weather(city: str) -> str:
         # 模拟异步 API 请求

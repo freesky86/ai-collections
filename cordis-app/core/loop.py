@@ -5,6 +5,9 @@ from typing import Any, AsyncGenerator, Dict, List
 from .context import AgentContext
 
 
+# ==========================================
+# 3. 异步流式 Agent Loop
+# ==========================================
 async def run_agent_stream(
     ctx: AgentContext,
     messages: List[dict],
